@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>My Cool App</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            /* Цвет фона, который будет плавно переходить в хедер */
+            background-color: #0f172a; 
+            color: white;
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .card {
+            text-align: center;
+            padding: 20px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        h1 { margin-bottom: 10px; font-size: 24px; }
+        p { opacity: 0.7; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Стильный Дизайн</h1>
+        <p>Теперь бар сверху выглядит "сваренным"</p>
+    </div>
+
+    <script>
+        // Инициализация WebApp
+        const tg = window.Telegram.WebApp;
+
+        // 1. Растягиваем на всю высоту (убирает лишние отступы)
+        tg.expand();
+
+        // 2. Красим хедер в цвет фона нашего body
+        // Можно передать 'bg_color' (системный) или HEX-код
+        tg.setHeaderColor('#0f172a');
+        tg.setBackgroundColor('#0f172a');
+
+        // 3. Сообщаем Телеграму, что мы готовы (убирает скелетон/загрузку)
+        tg.ready();
+    </script>
+</body>
+</html>
